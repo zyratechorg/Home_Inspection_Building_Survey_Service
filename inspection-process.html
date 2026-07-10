@@ -69,28 +69,54 @@
             width: calc(50% - 50px);
             position: relative;
         }
+        .step-image {
+            width: calc(50% - 50px);
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            position: relative;
+        }
+        .step-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.5s ease;
+        }
+        .process-step:hover .step-image img {
+            transform: scale(1.05);
+        }
         @media (max-width: 768px) {
             .process-timeline::before {
-                left: 29px;
-                transform: none;
+                display: none;
             }
             html[dir="rtl"] .process-timeline::before {
-                left: auto;
-                right: 29px;
-                transform: none;
+                display: none;
             }
             .process-step, .process-step:nth-child(even) {
-                flex-direction: row;
+                flex-direction: column !important;
                 justify-content: flex-start;
                 align-items: flex-start;
-                gap: 2rem;
+                gap: 1.5rem;
+                padding-left: 0;
+                position: relative;
+            }
+            html[dir="rtl"] .process-step, html[dir="rtl"] .process-step:nth-child(even) {
+                padding-left: 0;
+                padding-right: 0;
             }
             .step-number {
                 position: static;
+                order: -1;
+                align-self: center;
                 transform: none !important;
                 box-shadow: none;
+                margin-bottom: -0.5rem;
             }
-            .step-content {
+            html[dir="rtl"] .step-number {
+                transform: none !important;
+            }
+            .step-content, .step-image {
                 width: 100%;
             }
         }
@@ -174,7 +200,10 @@
     <section>
         <div class="container">
             <div class="process-timeline">
-                <div class="process-step">
+                <div class="process-step fade-up">
+                    <div class="step-image">
+                        <img src="assets/images/process_step_1.png" alt="Scheduling Dashboard">
+                    </div>
                     <div class="step-number">1</div>
                     <div class="step-content">
                         <h3>Scheduling & Pre-Consultation</h3>
@@ -182,28 +211,40 @@
                         <a href="schedule-inspection.html" class="btn btn-secondary" style="margin-top: 1rem;">Book Now</a>
                     </div>
                 </div>
-                <div class="process-step">
+                <div class="process-step fade-up">
+                    <div class="step-image">
+                        <img src="assets/images/process_step_2.png" alt="Inspector Site Visit">
+                    </div>
                     <div class="step-number">2</div>
                     <div class="step-content">
                         <h3>Site Visit</h3>
                         <p>Our certified master inspectors arrive on-site. We encourage buyers to attend the final 30 minutes for a direct walkthrough of major findings before the report is generated.</p>
                     </div>
                 </div>
-                <div class="process-step">
+                <div class="process-step fade-up">
+                    <div class="step-image">
+                        <img src="assets/images/process_step_3.png" alt="Thermal Imaging Scan">
+                    </div>
                     <div class="step-number">3</div>
                     <div class="step-content">
                         <h3>Deep-Dive Assessment</h3>
                         <p>Using thermal imaging, moisture meters, and structural analysis tools, we evaluate the roof, exterior, structural integrity, electrical, plumbing, and HVAC systems.</p>
                     </div>
                 </div>
-                <div class="process-step">
+                <div class="process-step fade-up">
+                    <div class="step-image">
+                        <img src="assets/images/process_step_4.png" alt="Digital Report Dashboard">
+                    </div>
                     <div class="step-number">4</div>
                     <div class="step-content">
                         <h3>Report Preparation</h3>
                         <p>Data is synthesized into a comprehensive digital report. We categorize defects by severity and provide high-resolution visual evidence for every noted issue.</p>
                     </div>
                 </div>
-                <div class="process-step">
+                <div class="process-step fade-up">
+                    <div class="step-image">
+                        <img src="assets/images/process_step_5.png" alt="Client Consultation">
+                    </div>
                     <div class="step-number">5</div>
                     <div class="step-content">
                         <h3>Client Review & Consultation</h3>
@@ -260,7 +301,7 @@
         <div class="container grid grid-2" style="align-items: center; gap: 5rem;">
             <div style="order: 2; position: relative;">
                 <div style="position: relative; border-radius: 20px; overflow: hidden; box-shadow: 0 30px 60px rgba(0,0,0,0.2);">
-                    <img src="assets/images/environmental_scan.png" alt="Environmental Scan" style="width: 100%; display: block; filter: brightness(0.9) contrast(1.1); animation: slowZoom 20s linear infinite alternate;">
+                    <img src="assets/images/realistic_exterior.png" alt="Exterior Inspection" style="width: 100%; display: block; filter: brightness(0.9) contrast(1.1); animation: slowZoom 20s linear infinite alternate;">
                     
                     <!-- Unique Animated Overlay -->
                     <div style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: linear-gradient(to bottom, rgba(0,0,0,0.1), rgba(0,0,0,0.4)); z-index: 1;"></div>
@@ -302,7 +343,7 @@
         <div class="container grid grid-2" style="align-items: center; gap: 5rem;">
             <div class="scan-laser-container" style="border-radius: var(--border-radius); box-shadow: 0 20px 50px rgba(0,0,0,0.5);">
                 <div class="scan-laser"></div>
-                <img src="assets/images/digital_command_center.png" alt="Digital Command Center" style="width: 100%; display: block; border-radius: var(--border-radius);">
+                <img src="assets/images/realistic_report.png" alt="Digital Command Center" style="width: 100%; display: block; border-radius: var(--border-radius);">
             </div>
             
             <div>

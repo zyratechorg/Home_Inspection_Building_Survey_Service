@@ -80,6 +80,57 @@ document.addEventListener('DOMContentLoaded', () => {
 
   animatedElements.forEach(el => observer.observe(el));
 
+  // Fade-up scroll animations
+  const fadeObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('active');
+        fadeObserver.unobserve(entry.target);
+      }
+    });
+  }, {
+    threshold: 0.1
+  });
+
+  // Auto-assign and observe fade-up layout elements
+  const elementsToFade = document.querySelectorAll('.fade-up, .process-step, .card, .premium-card, .hero-content, .text-center > h2');
+  elementsToFade.forEach(el => {
+    if (!el.classList.contains('fade-up')) {
+      el.classList.add('fade-up');
+    }
+    fadeObserver.observe(el);
+  });
+
+  // Inject Top Bar
+  const topBar = document.createElement('div');
+  topBar.className = 'top-bar';
+  topBar.innerHTML = `
+    <div class="container top-bar-container">
+        <div class="top-bar-left">
+            <span><strong style="color: var(--property-sage);">📞</strong> <span class="tb-text">+1 (800) 123-4567</span></span>
+            <span class="hide-mobile"><strong style="color: var(--property-sage);">✉️</strong> <span class="tb-text">info@propertyintel.com</span></span>
+        </div>
+        <div class="top-bar-right">
+            <span><span class="hide-mobile">Mon - Fri: </span>8:00 AM - 6:00 PM</span>
+        </div>
+    </div>
+  `;
+  document.body.insertBefore(topBar, document.body.firstChild);
+
+  // Scroll logic for Top Bar & Navbar
+  const mainNavbar = document.querySelector('.navbar');
+  const updateNavPosition = () => {
+    if (window.scrollY > 40) {
+      if(mainNavbar) mainNavbar.style.top = '0';
+      topBar.style.top = '-40px';
+    } else {
+      if(mainNavbar) mainNavbar.style.top = '40px';
+      topBar.style.top = '0';
+    }
+  };
+  window.addEventListener('scroll', updateNavPosition);
+  updateNavPosition(); // Run on initial load
+
   // Back to Top Button
   const backToTopBtn = document.createElement('button');
   backToTopBtn.innerHTML = '↑';
@@ -101,4 +152,21 @@ document.addEventListener('DOMContentLoaded', () => {
       behavior: 'smooth'
     });
   });
+
+  // Custom Cursor Logic
+  if (window.innerWidth > 768) {
+    const cursor = document.createElement('div');
+    cursor.className = 'custom-cursor';
+    document.body.appendChild(cursor);
+
+    document.addEventListener('mousemove', (e) => {
+      cursor.style.left = e.clientX + 'px';
+      cursor.style.top = e.clientY + 'px';
+    });
+
+    document.querySelectorAll('a, button, .btn, .card').forEach(el => {
+      el.addEventListener('mouseenter', () => cursor.classList.add('hover'));
+      el.addEventListener('mouseleave', () => cursor.classList.remove('hover'));
+    });
+  }
 });
