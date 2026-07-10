@@ -19,10 +19,9 @@ html[dir="rtl"] body {
   text-align: right;
 }
 
-html[dir="rtl"] .hero-visual::after {
-  /* If animation has horizontal movement, it should be mirrored here */
-  /* Our scanline goes top to bottom, so it's fine, but let's mirror any horizontal keyframes later if added */
-}
+/* Note for .hero-visual::after:
+   If animation has horizontal movement, it should be mirrored here.
+   Our scanline goes top to bottom, so it's fine, but let's mirror any horizontal keyframes later if added. */
 
 @media (max-width: 1024px) {
   html[dir="rtl"] body {
